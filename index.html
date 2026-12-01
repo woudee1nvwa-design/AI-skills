@@ -351,6 +351,38 @@ Mijn cijfers: [bedragen, aannames]
 - Geef een aparte sleutellijst zodat ik het later kan terugzetten
 - Noem wat je twijfelachtig vindt in plaats van het zelf te beslissen`
   },
+  {
+    status: "gepland",
+    titel:  "Websites omzetten voor AI met Firecrawl",
+    datum:  "",
+    tekst:  "Complete websites of losse pagina's omzetten in schone Markdown of JSON, zodat AI de inhoud direct kan lezen zonder rommelige HTML.",
+    prompt: `Gebruik Firecrawl om [website of pagina] om te zetten naar Markdown.
+- Haal alleen [de hoofdtekst / alle pagina's onder /pad/] op
+- Sla navigatie, cookiemeldingen en voetteksten over
+- Maak daarna een overzicht van [wat ik wil weten], met per punt de pagina waar het staat`
+  },
+  {
+    status: "gepland",
+    titel:  "Kennisbank opbouwen in Obsidian",
+    datum:  "",
+    tekst:  "Notities lokaal bewaren als platte tekstbestanden (Markdown) en ze aan elkaar linken tot een netwerk van wat ik weet. Daarna AI laten helpen met ordenen en terugvinden.",
+    prompt: `Hier zijn mijn notities over [onderwerp] uit Obsidian.
+- Stel een mappenstructuur en een handvol vaste tags voor
+- Wijs notities aan die over hetzelfde gaan en aan elkaar gelinkt moeten worden
+- Maak een overzichtsnotitie met [[links]] naar de belangrijkste notities
+Verander niets aan de inhoud zelf, alleen aan ordening en links.`
+  },
+  {
+    status: "gepland",
+    titel:  "Dashboard voor mijn tokenverbruik",
+    datum:  "",
+    tekst:  "Een dashboard gekoppeld aan Claude dat bijhoudt hoeveel tokens ik verbruik, per dag en per soort taak, zodat ik zie waar mijn verbruik naartoe gaat.",
+    prompt: `Bouw een dashboard dat mijn Claude-tokenverbruik bijhoudt.
+- Zoek eerst uit waar ik mijn verbruik kan ophalen (bijv. de Usage-API van de Claude-API, of een export) en wat dat kost
+- Toon verbruik per dag en per week, en de grootste verbruikers
+- Zet sleutels nooit in de openbare code
+- Leg per stap uit wat ik zelf moet instellen`
+  },
 ];
 </script>
 
@@ -395,10 +427,11 @@ Mijn cijfers: [bedragen, aannames]
     Pas dan ook de datum aan en zet bovenaan de lijst een regel met wat er nieuw is.
   -->
   <footer>
-    <div>Versie 2.0, 1 december 2026. Bijgehouden in GitHub.</div>
+    <div>Versie 2.1, 1 december 2026. Bijgehouden in GitHub.</div>
     <details>
       <summary>Versiegeschiedenis</summary>
       <ul>
+        <li><b>2.1</b>Firecrawl, Obsidian en tokendashboard toegevoegd</li>
         <li><b>2.0</b>Nieuw ontwerp, skills gegroepeerd, prompts kopiëren</li>
         <li><b>1.6</b>Negen nieuwe skills toegevoegd</li>
         <li><b>1.5</b>Geplande skill: gedeelde app met login</li>
