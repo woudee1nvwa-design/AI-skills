@@ -59,6 +59,15 @@
   .kaart h2 { font-size: 1.1rem; margin: 0; }
   .datum { font-size: .85rem; color: var(--mute); white-space: nowrap; }
   .kaart p { margin: 6px 0 0; color: var(--mute); }
+
+  .prompt { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .prompt summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
+  .prompt summary:hover { text-decoration: underline; }
+  .prompt pre {
+    margin: 10px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 8px;
+    white-space: pre-wrap; font: .9rem/1.5 ui-monospace, Consolas, monospace; color: var(--ink);
+  }
+
   .label {
     display: inline-block; margin-top: 10px; font-size: .75rem; font-weight: 600;
     text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 99px;
@@ -111,6 +120,7 @@
         - class: gedaan, bezig of gepland
         - datum, titel, korte omschrijving
         - label: Gedaan, Bezig of Gepland
+        - voorbeeldprompt: de tekst tussen <pre> en </pre>
     -->
 
     <div class="stap gedaan">
@@ -118,6 +128,16 @@
         <div class="kop"><h2>Samenvattingen maken</h2><span class="datum">begin</span></div>
         <p>Lange teksten, rapporten en artikelen laten samenvatten tot de kern.</p>
         <span class="label">Gedaan</span>
+        <details class="prompt">
+          <summary>Voorbeeldprompt</summary>
+<pre>Vat het onderstaande rapport samen voor een collega die het niet heeft gelezen.
+- Maximaal 10 regels
+- Begin met de conclusie in één zin
+- Daarna de 3 belangrijkste bevindingen, elk met de paginaverwijzing
+- Sluit af met wat nog open staat
+
+[plak hier de tekst of voeg het bestand toe]</pre>
+        </details>
       </div>
     </div>
 
@@ -126,6 +146,13 @@
         <div class="kop"><h2>Boek geschreven</h2><span class="datum">begin</span></div>
         <p>Lange teksten.</p>
         <span class="label">Gedaan</span>
+        <details class="prompt">
+          <summary>Voorbeeldprompt</summary>
+<pre>Help me een lang stuk tekst schrijven over [onderwerp].
+Stel me eerst 5 vragen over doel, lezer en toon.
+Maak daarna een inhoudsopgave met per hoofdstuk één zin over de inhoud.
+Schrijf pas verder als ik de opzet heb goedgekeurd, en dan één hoofdstuk per keer.</pre>
+        </details>
       </div>
     </div>
 
@@ -134,6 +161,18 @@
         <div class="kop"><h2>Rapporten laten toetsen</h2><span class="datum">begin</span></div>
         <p>Inspectierapporten laten nalopen op volledigheid en onderbouwing.</p>
         <span class="label">Gedaan</span>
+        <details class="prompt">
+          <summary>Voorbeeldprompt</summary>
+<pre>Je bent een kritische collega die dit inspectierapport toetst.
+Controleer op:
+1. Volledigheid: ontbreken er verplichte onderdelen?
+2. Onderbouwing: is elke bevinding herleidbaar tot een waarneming of bewijsstuk?
+3. Consistentie: spreken conclusie en bevindingen elkaar tegen?
+4. Leesbaarheid: begrijpt iemand buiten het team dit?
+Geef per punt concrete opmerkingen met de zin waar het om gaat. Verzin niets.
+
+[voeg het rapport toe]</pre>
+        </details>
       </div>
     </div>
 
@@ -142,6 +181,14 @@
         <div class="kop"><h2>Plaatjes maken</h2><span class="datum">begin</span></div>
         <p>Afbeeldingen laten genereren op basis van een beschrijving.</p>
         <span class="label">Gedaan</span>
+        <details class="prompt">
+          <summary>Voorbeeldprompt</summary>
+<pre>Maak een afbeelding van [onderwerp].
+Stijl: [bijv. strakke vlakke illustratie / foto-realistisch / schets]
+Kleuren: [bijv. donkerblauw en wit]
+Formaat: [liggend 16:9 / vierkant]
+Niet erin: tekst, logo's, herkenbare personen.</pre>
+        </details>
       </div>
     </div>
 
@@ -150,6 +197,13 @@
         <div class="kop"><h2>Werken met GitHub</h2><span class="datum">1 dec 2026</span></div>
         <p>Les 1: eerste repository en commits. Les 2: pagina online met GitHub Pages. Les 3: GitHub gekoppeld aan Claude, eerste pull request.</p>
         <span class="label">Bezig</span>
+        <details class="prompt">
+          <summary>Voorbeeldprompt</summary>
+<pre>Ik heb een GitHub-repository [naam]. Pak issue #[nummer] op:
+lees het issue, maak een aparte branch, bouw de wijziging
+en open een pull request met "Closes #[nummer]".
+Leg in de pull request in gewone taal uit wat er verandert.</pre>
+        </details>
       </div>
     </div>
 
@@ -158,6 +212,17 @@
         <div class="kop"><h2>Dashboards bouwen</h2><span class="datum">later</span></div>
         <p>Data uit een export omzetten in een overzichtelijk dashboard.</p>
         <span class="label">Gepland</span>
+        <details class="prompt">
+          <summary>Voorbeeldprompt</summary>
+<pre>Hier is een export uit [systeem] als Excel/CSV.
+Bouw een dashboard dat laat zien:
+- aantallen per [categorie] per maand
+- de top 5 [afwijkingen / regio's / ...]
+- een trendlijn over het afgelopen jaar
+Gebruik alleen de data uit het bestand en noem welke kolommen je gebruikt.
+
+[voeg het bestand toe]</pre>
+        </details>
       </div>
     </div>
 
@@ -166,6 +231,14 @@
         <div class="kop"><h2>HTML-pagina's maken</h2><span class="datum">later</span></div>
         <p>Zelf een webpagina laten bouwen en online zetten.</p>
         <span class="label">Gepland</span>
+        <details class="prompt">
+          <summary>Voorbeeldprompt</summary>
+<pre>Bouw één HTML-pagina (alles in één bestand) voor [doel].
+Inhoud: [wat moet erop]
+Uitstraling: rustig en zakelijk, goed leesbaar op telefoon.
+Houd het simpel genoeg dat ik later zelf tekst kan aanpassen,
+en zet bovenin het bestand een korte uitleg hoe dat werkt.</pre>
+        </details>
       </div>
     </div>
 
