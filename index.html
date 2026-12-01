@@ -15,6 +15,24 @@
     --bezig: #c77d14;
     --gepland: #8a8378;
   }
+  /* Donkere modus: volgt de instelling van je apparaat, of je eigen keuze via de knop */
+  :root[data-thema="donker"] {
+    --bg: #171513; --ink: #ece8e2; --mute: #a9a298; --line: #3a352f;
+    --card: #211e1b; --gedaan: #3f9a64; --bezig: #d98c22; --gepland: #8a8378;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-thema="licht"]) {
+      --bg: #171513; --ink: #ece8e2; --mute: #a9a298; --line: #3a352f;
+      --card: #211e1b; --gedaan: #3f9a64; --bezig: #d98c22; --gepland: #8a8378;
+    }
+  }
+  .thema-knop {
+    float: right; margin-top: 8px; padding: 6px 12px; font: inherit; font-size: .85rem;
+    color: var(--ink); background: var(--card); border: 1px solid var(--line);
+    border-radius: 99px; cursor: pointer;
+  }
+  .thema-knop:hover { border-color: var(--mute); }
+
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -86,9 +104,33 @@
 
   footer { margin-top: 40px; font-size: .85rem; color: var(--mute); }
 </style>
+<script>
+  // Donkere modus: onthoudt je keuze in deze browser
+  (function () {
+    let keuze = null;
+    try { keuze = localStorage.getItem('thema'); } catch (e) {}
+    if (keuze) document.documentElement.dataset.thema = keuze;
+    document.addEventListener('DOMContentLoaded', function () {
+      const knop = document.getElementById('thema-knop');
+      const isDonker = () => document.documentElement.dataset.thema
+        ? document.documentElement.dataset.thema === 'donker'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      const zetTekst = () => knop.textContent = isDonker() ? '☀ Licht' : '☾ Donker';
+      zetTekst();
+      knop.addEventListener('click', function () {
+        const nieuw = isDonker() ? 'licht' : 'donker';
+        document.documentElement.dataset.thema = nieuw;
+        try { localStorage.setItem('thema', nieuw); } catch (e) {}
+        zetTekst();
+      });
+    });
+  })();
+</script>
 </head>
 <body>
 <main>
+
+  <button class="thema-knop" id="thema-knop" type="button">☾ Donker</button>
 
   <h1>Mijn AI-skills</h1>
   <p class="intro">
