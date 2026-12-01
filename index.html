@@ -67,6 +67,14 @@
   .gedaan .label { background: var(--gedaan); }
   .bezig .label  { background: var(--bezig); }
 
+  .voortgang { margin: 0 0 36px; }
+  .voortgang-tekst { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; margin-bottom: 8px; }
+  .voortgang-tekst b { font-size: 1.15rem; }
+  .voortgang-tekst span { color: var(--mute); }
+  .balk { height: 12px; background: var(--line); border-radius: 99px; overflow: hidden; display: flex; }
+  .balk-gedaan { background: var(--gedaan); transition: width .6s ease; }
+  .balk-bezig { background: var(--bezig); transition: width .6s ease; }
+
   footer { margin-top: 40px; font-size: .85rem; color: var(--mute); }
 </style>
 </head>
@@ -78,6 +86,15 @@
     Wat ik met AI kan, in de volgorde waarin ik het heb geleerd.
     Van eerste samenvattingen tot zelf dashboards en pagina's bouwen.
   </p>
+
+  <!-- Voortgangsbalk: telt zelf de kaarten, hier hoef je niets aan te passen -->
+  <div class="voortgang">
+    <div class="voortgang-tekst">
+      <div><b id="aantal-gedaan">0</b> van <b id="aantal-totaal">0</b> skills gedaan</div>
+      <span id="aantal-bezig"></span>
+    </div>
+    <div class="balk"><div class="balk-gedaan" id="balk-gedaan" style="width:0"></div><div class="balk-bezig" id="balk-bezig" style="width:0"></div></div>
+  </div>
 
   <div class="legenda">
     <span class="gedaan">Gedaan</span>
@@ -157,5 +174,19 @@
   <footer>Bijgehouden in GitHub · laatst bijgewerkt: 1 december 2026</footer>
 
 </main>
+
+<script>
+  // Telt de kaarten op de tijdlijn en vult de voortgangsbalk.
+  const totaal = document.querySelectorAll('.stap').length;
+  const gedaan = document.querySelectorAll('.stap.gedaan').length;
+  const bezig  = document.querySelectorAll('.stap.bezig').length;
+  document.getElementById('aantal-gedaan').textContent = gedaan;
+  document.getElementById('aantal-totaal').textContent = totaal;
+  document.getElementById('aantal-bezig').textContent = bezig ? bezig + ' bezig' : '';
+  requestAnimationFrame(() => {
+    document.getElementById('balk-gedaan').style.width = (gedaan / totaal * 100) + '%';
+    document.getElementById('balk-bezig').style.width  = (bezig  / totaal * 100) + '%';
+  });
+</script>
 </body>
 </html>
