@@ -102,7 +102,11 @@
   .balk-gedaan { background: var(--gedaan); transition: width .6s ease; }
   .balk-bezig { background: var(--bezig); transition: width .6s ease; }
 
-  footer { margin-top: 40px; font-size: .85rem; color: var(--mute); }
+  footer { margin-top: 40px; font-size: .85rem; color: var(--mute); border-top: 1px solid var(--line); padding-top: 16px; }
+  .versie { font-weight: 600; color: var(--ink); }
+  footer details { margin-top: 8px; }
+  footer summary { cursor: pointer; }
+  footer ul { margin: 8px 0 0; padding-left: 20px; }
 </style>
 <script>
   // Donkere modus: onthoudt je keuze in deze browser
@@ -286,7 +290,25 @@ en zet bovenin het bestand een korte uitleg hoe dat werkt.</pre>
 
   </div>
 
-  <footer>Bijgehouden in GitHub · laatst bijgewerkt: 1 december 2026</footer>
+  <!--
+    VERSIENUMMER BIJWERKEN?
+    Bij een nieuwe functie: verhoog het getal na de punt (1.4 wordt 1.5).
+    Bij een grote ombouw van de pagina: verhoog het eerste getal (1.5 wordt 2.0).
+    Pas dan ook de datum aan en zet bovenaan de lijst een regel met wat er nieuw is.
+  -->
+  <footer>
+    <span class="versie">Versie 1.4</span> · 1 december 2026 · bijgehouden in GitHub
+    <details>
+      <summary>Versiegeschiedenis</summary>
+      <ul>
+        <li><b>1.4</b> — Donkere modus en versienummer</li>
+        <li><b>1.3</b> — Voorbeeldprompts bij elke skill</li>
+        <li><b>1.2</b> — Voortgangsbalk bovenaan</li>
+        <li><b>1.1</b> — Tijdlijn gerepareerd, eigen skills toegevoegd</li>
+        <li><b>1.0</b> — Eerste versie van de tijdlijn</li>
+      </ul>
+    </details>
+  </footer>
 
 </main>
 
