@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn AI-skills — tijdlijn</title>
+<style>
+  :root {
+    --bg: #f4f2ee;
+    --ink: #1b1a18;
+    --mute: #66615a;
+    --line: #d6d1c8;
+    --card: #ffffff;
+    --gedaan: #2f7d4f;
+    --bezig: #c77d14;
+    --gepland: #8a8378;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 2.2rem; line-height: 1.1; margin: 0 0 8px; }
+  .intro { color: var(--mute); margin: 0 0 24px; max-width: 60ch; }
+
+  .legenda { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 36px; font-size: .9rem; color: var(--mute); }
+  .legenda span::before {
+    content: ""; display: inline-block; width: 10px; height: 10px;
+    border-radius: 50%; margin-right: 6px; vertical-align: 0;
+  }
+  .legenda .gedaan::before  { background: var(--gedaan); }
+  .legenda .bezig::before   { background: var(--bezig); }
+  .legenda .gepland::before { background: var(--gepland); }
+
+  .tijdlijn { position: relative; padding-left: 32px; }
+  .tijdlijn::before {
+    content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--line);
+  }
+
+  .stap { position: relative; margin-bottom: 22px; }
+  .stap::before {
+    content: ""; position: absolute; left: -29px; top: 20px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--gepland);
+  }
+  .stap.gedaan::before { background: var(--gedaan); border-color: var(--gedaan); }
+  .stap.bezig::before  { border-color: var(--bezig); }
+
+  .kaart {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 18px;
+  }
+  .stap.gepland .kaart { background: transparent; border-style: dashed; }
+  .kop { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .kaart h2 { font-size: 1.1rem; margin: 0; }
+  .datum { font-size: .85rem; color: var(--mute); white-space: nowrap; }
+  .kaart p { margin: 6px 0 0; color: var(--mute); }
+  .label {
+    display: inline-block; margin-top: 10px; font-size: .75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 99px;
+    color: #fff; background: var(--gepland);
+  }
+  .gedaan .label { background: var(--gedaan); }
+  .bezig .label  { background: var(--bezig); }
+
+  footer { margin-top: 40px; font-size: .85rem; color: var(--mute); }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Mijn AI-skills</h1>
+  <p class="intro">
+    Wat ik met AI kan, in de volgorde waarin ik het heb geleerd.
+    Van eerste samenvattingen tot zelf dashboards en pagina's bouwen.
+  </p>
+
+  <div class="legenda">
+    <span class="gedaan">Gedaan</span>
+    <span class="bezig">Bezig</span>
+    <span class="gepland">Gepland</span>
+  </div>
+
+  <div class="tijdlijn">
+
+    <!--
+      NIEUWE SKILL TOEVOEGEN?
+      Kopieer één blok van <div class="stap ..."> tot en met de bijbehorende </div></div>
+      en pas aan:
+        - class: gedaan, bezig of gepland
+        - datum, titel, korte omschrijving
+        - label: Gedaan, Bezig of Gepland
+    -->
+
+    <div class="stap gedaan">
+      <div class="kaart">
+        <div class="kop"><h2>Samenvattingen maken</h2><span class="datum">begin</span></div>
+        <p>Lange teksten, rapporten en artikelen laten samenvatten tot de kern.</p>
+        <span class="label">Gedaan</span>
+      </div>
+    </div>
+
+    <div class="stap gedaan">
+      <div class="kaart">
+        <div class="kop"><h2>Plaatjes maken</h2><span class="datum">begin</span></div>
+        <p>Afbeeldingen laten genereren op basis van een beschrijving.</p>
+        <span class="label">Gedaan</span>
+      </div>
+    </div>
+
+    <div class="stap bezig">
+      <div class="kaart">
+        <div class="kop"><h2>Werken met GitHub</h2><span class="datum">1 dec 2026</span></div>
+        <p>Les 1: eerste repository aangemaakt en deze pagina erin gezet.</p>
+        <span class="label">Bezig</span>
+      </div>
+    </div>
+
+    <div class="stap gepland">
+      <div class="kaart">
+        <div class="kop"><h2>Dashboards bouwen</h2><span class="datum">later</span></div>
+        <p>Data uit een export omzetten in een overzichtelijk dashboard.</p>
+        <span class="label">Gepland</span>
+      </div>
+    </div>
+
+    <div class="stap gepland">
+      <div class="kaart">
+        <div class="kop"><h2>HTML-pagina's maken</h2><span class="datum">later</span></div>
+        <p>Zelf een webpagina laten bouwen en online zetten.</p>
+        <span class="label">Gepland</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Bijgehouden in GitHub · laatst bijgewerkt: 1 december 2026</footer>
+
+</main>
+</body>
+</html>
