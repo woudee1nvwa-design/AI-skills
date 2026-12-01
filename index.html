@@ -3,213 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mijn AI-skills — tijdlijn</title>
+<title>Mijn AI-skills</title>
+<script>
+  // Donkere modus: volgt je apparaat, of je eigen keuze via de knop
+  try { const t = localStorage.getItem('thema'); if (t) document.documentElement.dataset.thema = t; } catch (e) {}
+</script>
 <style>
   :root {
-    --bg: #f4f2ee;
-    --ink: #1b1a18;
-    --mute: #66615a;
-    --line: #d6d1c8;
-    --card: #ffffff;
-    --gedaan: #2f7d4f;
-    --bezig: #c77d14;
-    --gepland: #8a8378;
+    --pagina: #f5f5f7;
+    --vlak: #ffffff;
+    --tekst: #1d1d1f;
+    --grijs: #6e6e73;
+    --lijn: #d2d2d7;
+    --blauw: #0071e3;
+    --groen: #34c759;
+    --oranje: #ff9f0a;
+    --ring-leeg: #e8e8ed;
+    --balk: rgba(245, 245, 247, .72);
   }
-  /* Donkere modus: volgt de instelling van je apparaat, of je eigen keuze via de knop */
   :root[data-thema="donker"] {
-    --bg: #171513; --ink: #ece8e2; --mute: #a9a298; --line: #3a352f;
-    --card: #211e1b; --gedaan: #3f9a64; --bezig: #d98c22; --gepland: #8a8378;
+    --pagina: #000000; --vlak: #1c1c1e; --tekst: #f5f5f7; --grijs: #98989d;
+    --lijn: #38383a; --blauw: #2997ff; --groen: #30d158; --oranje: #ff9f0a;
+    --ring-leeg: #2c2c2e; --balk: rgba(0, 0, 0, .72);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-thema="licht"]) {
-      --bg: #171513; --ink: #ece8e2; --mute: #a9a298; --line: #3a352f;
-      --card: #211e1b; --gedaan: #3f9a64; --bezig: #d98c22; --gepland: #8a8378;
+      --pagina: #000000; --vlak: #1c1c1e; --tekst: #f5f5f7; --grijs: #98989d;
+      --lijn: #38383a; --blauw: #2997ff; --groen: #30d158; --oranje: #ff9f0a;
+      --ring-leeg: #2c2c2e; --balk: rgba(0, 0, 0, .72);
     }
   }
-  .thema-knop {
-    float: right; margin-top: 8px; padding: 6px 12px; font: inherit; font-size: .85rem;
-    color: var(--ink); background: var(--card); border: 1px solid var(--line);
-    border-radius: 99px; cursor: pointer;
-  }
-  .thema-knop:hover { border-color: var(--mute); }
 
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
+    margin: 0; background: var(--pagina); color: var(--tekst);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px; line-height: 1.47; letter-spacing: -.022em;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; letter-spacing: inherit; }
+  :focus-visible { outline: 3px solid var(--blauw); outline-offset: 2px; border-radius: 8px; }
+
+  /* Bovenbalk */
+  .balk {
+    position: sticky; top: 0; z-index: 10; height: 52px;
+    background: var(--balk); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: .5px solid var(--lijn);
+  }
+  .balk-binnen { max-width: 980px; margin: 0 auto; padding: 0 22px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .balk-titel { font-weight: 600; font-size: 21px; letter-spacing: -.02em; }
+  .thema-knop {
+    border: 0; background: transparent; color: var(--blauw); cursor: pointer;
+    font-size: 15px; padding: 6px 2px;
+  }
+
+  main { max-width: 780px; margin: 0 auto; padding: 0 22px 96px; }
+
+  /* Opening */
+  .opening { text-align: center; padding: 88px 0 56px; }
+  h1 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    font-size: clamp(44px, 9vw, 80px); line-height: 1.05; font-weight: 700; letter-spacing: -.045em;
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
-  h1 { font-size: 2.2rem; line-height: 1.1; margin: 0 0 8px; }
-  .intro { color: var(--mute); margin: 0 0 24px; max-width: 60ch; }
+  .opening p { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.35; color: var(--grijs); margin: 16px auto 0; max-width: 30ch; letter-spacing: -.015em; }
 
-  .legenda { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 36px; font-size: .9rem; color: var(--mute); }
-  .legenda span::before {
-    content: ""; display: inline-block; width: 10px; height: 10px;
-    border-radius: 50%; margin-right: 6px; vertical-align: 0;
+  /* Ring */
+  .stand { display: flex; flex-direction: column; align-items: center; gap: 22px; padding-bottom: 72px; }
+  .ring { width: 220px; height: 220px; position: relative; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 22; stroke-linecap: round; }
+  .ring .leeg { stroke: var(--ring-leeg); stroke-linecap: butt; }
+  .ring .gedaan { stroke: var(--groen); transition: stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1); }
+  .ring .bezig { stroke: var(--oranje); transition: stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1), stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); }
+  .ring-midden { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .ring-getal { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ring-onder { font-size: 15px; color: var(--grijs); margin-top: 6px; }
+  .legenda { display: flex; gap: 22px; font-size: 15px; color: var(--grijs); margin: 0; padding: 0; list-style: none; }
+  .legenda li { display: flex; align-items: center; gap: 8px; }
+  .legenda i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  /* Groepen */
+  .groep { margin-bottom: 52px; }
+  .groep-kop { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 12px; padding: 0 4px; }
+  h2 { font-size: 28px; font-weight: 700; letter-spacing: -.03em; margin: 0; line-height: 1.15; }
+  .groep-aantal { color: var(--grijs); font-size: 17px; }
+  .lijst { background: var(--vlak); border-radius: 18px; margin: 0; padding: 0; list-style: none; overflow: hidden; }
+
+  .rij { position: relative; }
+  .skill + .skill .rij::before { content: ""; position: absolute; top: 0; right: 0; left: 72px; border-top: .5px solid var(--lijn); }
+  .rij-knop {
+    width: 100%; display: grid; grid-template-columns: 32px 1fr auto 14px; column-gap: 20px; align-items: center;
+    text-align: left; background: none; border: 0; cursor: pointer; padding: 16px 20px;
   }
-  .legenda .gedaan::before  { background: var(--gedaan); }
-  .legenda .bezig::before   { background: var(--bezig); }
-  .legenda .gepland::before { background: var(--gepland); }
+  .status { width: 32px; height: 32px; border-radius: 50%; display: grid; place-content: center; }
+  .rij-titel { font-weight: 600; font-size: 17px; line-height: 1.3; }
+  .rij-tekst { color: var(--grijs); font-size: 15px; line-height: 1.4; margin-top: 3px; max-width: 54ch; }
+  .rij-datum { color: var(--grijs); font-size: 15px; white-space: nowrap; }
+  .pijl { width: 14px; height: 14px; color: var(--lijn); transition: transform .3s ease; }
+  .skill.open .pijl { transform: rotate(90deg); }
 
-  .tijdlijn { position: relative; padding-left: 32px; }
-  .tijdlijn::before {
-    content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px;
-    width: 2px; background: var(--line);
-  }
-
-  .stap { position: relative; margin-bottom: 22px; }
-  .stap::before {
-    content: ""; position: absolute; left: -29px; top: 20px;
-    width: 14px; height: 14px; border-radius: 50%;
-    background: var(--bg); border: 3px solid var(--gepland);
-  }
-  .stap.gedaan::before { background: var(--gedaan); border-color: var(--gedaan); }
-  .stap.bezig::before  { border-color: var(--bezig); }
-
-  .kaart {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 10px; padding: 14px 18px;
-  }
-  .stap.gepland .kaart { background: transparent; border-style: dashed; }
-  .kop { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-  .kaart h2 { font-size: 1.1rem; margin: 0; }
-  .datum { font-size: .85rem; color: var(--mute); white-space: nowrap; }
-  .kaart p { margin: 6px 0 0; color: var(--mute); }
-
-  .prompt { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
-  .prompt summary { cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink); }
-  .prompt summary:hover { text-decoration: underline; }
+  .uitklap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.2,.8,.2,1); }
+  .skill.open .uitklap { grid-template-rows: 1fr; }
+  .uitklap > div { overflow: hidden; }
+  .prompt { margin: 0 20px 20px 72px; }
+  .prompt-kop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .prompt-kop span { font-size: 15px; font-weight: 600; }
+  .kopieer { border: 0; background: none; color: var(--blauw); cursor: pointer; font-size: 15px; padding: 4px 0; }
   .prompt pre {
-    margin: 10px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 8px;
-    white-space: pre-wrap; font: .9rem/1.5 ui-monospace, Consolas, monospace; color: var(--ink);
+    margin: 0; padding: 16px 18px; background: var(--pagina); border-radius: 12px;
+    white-space: pre-wrap; font-family: inherit; font-size: 15px; line-height: 1.5;
   }
 
-  .label {
-    display: inline-block; margin-top: 10px; font-size: .75rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 99px;
-    color: #fff; background: var(--gepland);
+  footer { text-align: center; color: var(--grijs); font-size: 13px; padding-top: 16px; }
+  footer details { display: inline-block; text-align: left; }
+  footer summary { cursor: pointer; list-style: none; text-align: center; color: var(--blauw); margin-top: 6px; }
+  footer summary::-webkit-details-marker { display: none; }
+  footer ul { margin: 12px 0 0; padding: 0; list-style: none; line-height: 1.8; }
+  footer b { color: var(--tekst); font-weight: 600; margin-right: 8px; }
+
+  @media (max-width: 600px) {
+    .opening { padding: 56px 0 40px; }
+    .rij-knop { grid-template-columns: 28px 1fr 14px; column-gap: 14px; padding: 14px 16px; }
+    .skill + .skill .rij::before { left: 58px; }
+    .rij-datum { display: none; }
+    .status { width: 28px; height: 28px; }
+    .prompt { margin: 0 16px 16px 58px; }
   }
-  .gedaan .label { background: var(--gedaan); }
-  .bezig .label  { background: var(--bezig); }
-
-  .voortgang { margin: 0 0 36px; }
-  .voortgang-tekst { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; margin-bottom: 8px; }
-  .voortgang-tekst b { font-size: 1.15rem; }
-  .voortgang-tekst span { color: var(--mute); }
-  .balk { height: 12px; background: var(--line); border-radius: 99px; overflow: hidden; display: flex; }
-  .balk-gedaan { background: var(--gedaan); transition: width .6s ease; }
-  .balk-bezig { background: var(--bezig); transition: width .6s ease; }
-
-  footer { margin-top: 40px; font-size: .85rem; color: var(--mute); border-top: 1px solid var(--line); padding-top: 16px; }
-  .versie { font-weight: 600; color: var(--ink); }
-  footer details { margin-top: 8px; }
-  footer summary { cursor: pointer; }
-  footer ul { margin: 8px 0 0; padding-left: 20px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
 </style>
-<script>
-  // Donkere modus: onthoudt je keuze in deze browser
-  (function () {
-    let keuze = null;
-    try { keuze = localStorage.getItem('thema'); } catch (e) {}
-    if (keuze) document.documentElement.dataset.thema = keuze;
-    document.addEventListener('DOMContentLoaded', function () {
-      const knop = document.getElementById('thema-knop');
-      const isDonker = () => document.documentElement.dataset.thema
-        ? document.documentElement.dataset.thema === 'donker'
-        : matchMedia('(prefers-color-scheme: dark)').matches;
-      const zetTekst = () => knop.textContent = isDonker() ? '☀ Licht' : '☾ Donker';
-      zetTekst();
-      knop.addEventListener('click', function () {
-        const nieuw = isDonker() ? 'licht' : 'donker';
-        document.documentElement.dataset.thema = nieuw;
-        try { localStorage.setItem('thema', nieuw); } catch (e) {}
-        zetTekst();
-      });
-    });
-  })();
-</script>
 </head>
 <body>
-<main>
 
-  <button class="thema-knop" id="thema-knop" type="button">☾ Donker</button>
-
-  <h1>Mijn AI-skills</h1>
-  <p class="intro">
-    Wat ik met AI kan, in de volgorde waarin ik het heb geleerd.
-    Van eerste samenvattingen tot zelf dashboards en pagina's bouwen.
-  </p>
-
-  <!-- Voortgangsbalk: telt zelf de kaarten, hier hoef je niets aan te passen -->
-  <div class="voortgang">
-    <div class="voortgang-tekst">
-      <div><b id="aantal-gedaan">0</b> van <b id="aantal-totaal">0</b> skills gedaan</div>
-      <span id="aantal-bezig"></span>
-    </div>
-    <div class="balk"><div class="balk-gedaan" id="balk-gedaan" style="width:0"></div><div class="balk-bezig" id="balk-bezig" style="width:0"></div></div>
-  </div>
-
-  <div class="legenda">
-    <span class="gedaan">Gedaan</span>
-    <span class="bezig">Bezig</span>
-    <span class="gepland">Gepland</span>
-  </div>
-
-  <div class="tijdlijn">
-
-    <!--
-      NIEUWE SKILL TOEVOEGEN?
-      Kopieer één blok van <div class="stap ..."> tot en met de bijbehorende </div></div>
-      en pas aan:
-        - class: gedaan, bezig of gepland
-        - datum, titel, korte omschrijving
-        - label: Gedaan, Bezig of Gepland
-        - voorbeeldprompt: de tekst tussen <pre> en </pre>
-    -->
-
-    <div class="stap gedaan">
-      <div class="kaart">
-        <div class="kop"><h2>Samenvattingen maken</h2><span class="datum">begin</span></div>
-        <p>Lange teksten, rapporten en artikelen laten samenvatten tot de kern.</p>
-        <span class="label">Gedaan</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Vat het onderstaande rapport samen voor een collega die het niet heeft gelezen.
+<script>
+/* =====================================================================
+   JOUW SKILLS — hier pas je de inhoud aan
+   ---------------------------------------------------------------------
+   Elke skill staat tussen { en }, gevolgd door een komma.
+   - status: "gedaan", "bezig" of "gepland"  (bepaalt in welke groep hij staat)
+   - titel:  korte naam
+   - datum:  mag leeg blijven: ""
+   - tekst:  één of twee zinnen uitleg
+   - prompt: de voorbeeldprompt, tussen de schuine aanhalingstekens ` `
+   Nieuwe skill? Kopieer een blok van { tot en met }, en pas de tekst aan.
+   Klaar met iets? Verander alleen de status van "gepland" in "gedaan".
+   ===================================================================== */
+const SKILLS = [
+  {
+    status: "gedaan",
+    titel:  "Samenvattingen maken",
+    datum:  "",
+    tekst:  "Lange teksten, rapporten en artikelen laten samenvatten tot de kern.",
+    prompt: `Vat het onderstaande rapport samen voor een collega die het niet heeft gelezen.
 - Maximaal 10 regels
 - Begin met de conclusie in één zin
 - Daarna de 3 belangrijkste bevindingen, elk met de paginaverwijzing
 - Sluit af met wat nog open staat
 
-[plak hier de tekst of voeg het bestand toe]</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gedaan">
-      <div class="kaart">
-        <div class="kop"><h2>Boek geschreven</h2><span class="datum">begin</span></div>
-        <p>Lange teksten.</p>
-        <span class="label">Gedaan</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Help me een lang stuk tekst schrijven over [onderwerp].
+[plak hier de tekst of voeg het bestand toe]`
+  },
+  {
+    status: "gedaan",
+    titel:  "Boek geschreven",
+    datum:  "",
+    tekst:  "Lange teksten.",
+    prompt: `Help me een lang stuk tekst schrijven over [onderwerp].
 Stel me eerst 5 vragen over doel, lezer en toon.
 Maak daarna een inhoudsopgave met per hoofdstuk één zin over de inhoud.
-Schrijf pas verder als ik de opzet heb goedgekeurd, en dan één hoofdstuk per keer.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gedaan">
-      <div class="kaart">
-        <div class="kop"><h2>Rapporten laten toetsen</h2><span class="datum">begin</span></div>
-        <p>Inspectierapporten laten nalopen op volledigheid en onderbouwing.</p>
-        <span class="label">Gedaan</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Je bent een kritische collega die dit inspectierapport toetst.
+Schrijf pas verder als ik de opzet heb goedgekeurd, en dan één hoofdstuk per keer.`
+  },
+  {
+    status: "gedaan",
+    titel:  "Rapporten laten toetsen",
+    datum:  "",
+    tekst:  "Inspectierapporten laten nalopen op volledigheid en onderbouwing.",
+    prompt: `Je bent een kritische collega die dit inspectierapport toetst.
 Controleer op:
 1. Volledigheid: ontbreken er verplichte onderdelen?
 2. Onderbouwing: is elke bevinding herleidbaar tot een waarneming of bewijsstuk?
@@ -217,279 +188,320 @@ Controleer op:
 4. Leesbaarheid: begrijpt iemand buiten het team dit?
 Geef per punt concrete opmerkingen met de zin waar het om gaat. Verzin niets.
 
-[voeg het rapport toe]</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gedaan">
-      <div class="kaart">
-        <div class="kop"><h2>Plaatjes maken</h2><span class="datum">begin</span></div>
-        <p>Afbeeldingen laten genereren op basis van een beschrijving.</p>
-        <span class="label">Gedaan</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Maak een afbeelding van [onderwerp].
+[voeg het rapport toe]`
+  },
+  {
+    status: "gedaan",
+    titel:  "Plaatjes maken",
+    datum:  "",
+    tekst:  "Afbeeldingen laten genereren op basis van een beschrijving.",
+    prompt: `Maak een afbeelding van [onderwerp].
 Stijl: [bijv. strakke vlakke illustratie / foto-realistisch / schets]
 Kleuren: [bijv. donkerblauw en wit]
 Formaat: [liggend 16:9 / vierkant]
-Niet erin: tekst, logo's, herkenbare personen.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gedaan">
-      <div class="kaart">
-        <div class="kop"><h2>Een app laten bouwen (vibe coding)</h2><span class="datum">2025</span></div>
-        <p>Zonder programmeerervaring een werkende tablet-app laten bouwen: Excel inlezen, QR-codes maken, PDF-uitvoer en lokale opslag.</p>
-        <span class="label">Gedaan</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Bouw een eenvoudige app die werkt op een tablet, zonder internet.
+Niet erin: tekst, logo's, herkenbare personen.`
+  },
+  {
+    status: "gedaan",
+    titel:  "Een app laten bouwen (vibe coding)",
+    datum:  "2025",
+    tekst:  "Zonder programmeerervaring een werkende tablet-app laten bouwen: Excel inlezen, QR-codes maken, PDF-uitvoer en lokale opslag.",
+    prompt: `Bouw een eenvoudige app die werkt op een tablet, zonder internet.
 - Ik upload een Excel-bestand met [kolommen]
 - Per regel vul ik een formulier in met [velden]
 - Aan het eind maakt de app een PDF per [opdracht/locatie]
 - Gegevens blijven bewaard als ik de app sluit
-Bouw het in kleine stappen en laat me na elke stap testen.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gedaan">
-      <div class="kaart">
-        <div class="kop"><h2>Excel-data laten controleren</h2><span class="datum">2026</span></div>
-        <p>Een bronbestand in Excel automatisch laten vergelijken met een rapport: ontbrekende regels, tegenstrijdigheden en open punten, met een gekleurd overzicht.</p>
-        <span class="label">Gedaan</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Vergelijk het Excel-bestand met het rapport.
+Bouw het in kleine stappen en laat me na elke stap testen.`
+  },
+  {
+    status: "gedaan",
+    titel:  "Excel-data laten controleren",
+    datum:  "2026",
+    tekst:  "Een bronbestand in Excel automatisch laten vergelijken met een rapport: ontbrekende regels, tegenstrijdigheden en open punten, met een gekleurd overzicht.",
+    prompt: `Vergelijk het Excel-bestand met het rapport.
 Controleer:
 1. Welke regels uit Excel ontbreken helemaal in het rapport?
 2. Welke zijn maar gedeeltelijk behandeld?
 3. Waar spreken rapport en Excel elkaar tegen?
 4. Waar ontbreekt een duidelijke conclusie?
-Lever een Excel-bestand op met per regel een status (groen/oranje/rood) en een toelichting.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gedaan">
-      <div class="kaart">
-        <div class="kop"><h2>Terugkerende taken inplannen</h2><span class="datum">nov 2026</span></div>
-        <p>AI zelfstandig op vaste momenten laten werken: een eigen AI-nieuwsbrief met praktische tips die automatisch in mijn mailbox komt.</p>
-        <span class="label">Gedaan</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Maak een geplande taak die elke [maandag 8:00] draait:
+Lever een Excel-bestand op met per regel een status (groen/oranje/rood) en een toelichting.`
+  },
+  {
+    status: "gedaan",
+    titel:  "Terugkerende taken inplannen",
+    datum:  "nov 2026",
+    tekst:  "AI zelfstandig op vaste momenten laten werken: een eigen AI-nieuwsbrief met praktische tips die automatisch in mijn mailbox komt.",
+    prompt: `Maak een geplande taak die elke [maandag 8:00] draait:
 - Zoek nieuws en praktische tips over [onderwerp] van de afgelopen week
 - Sla onderwerpen over die in de vorige mail al stonden
 - Stuur een korte mail naar [adres] met 1 hoofdtip en 3 snelle tips
-- Vermeld bij alles de bron</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap bezig">
-      <div class="kaart">
-        <div class="kop"><h2>Werken met GitHub</h2><span class="datum">1 dec 2026</span></div>
-        <p>Les 1: eerste repository en commits. Les 2: pagina online met GitHub Pages. Les 3: GitHub gekoppeld aan Claude, eerste pull request.</p>
-        <span class="label">Bezig</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Ik heb een GitHub-repository [naam]. Pak issue #[nummer] op:
+- Vermeld bij alles de bron`
+  },
+  {
+    status: "bezig",
+    titel:  "Werken met GitHub",
+    datum:  "1 dec 2026",
+    tekst:  "Les 1: eerste repository en commits. Les 2: pagina online met GitHub Pages. Les 3: GitHub gekoppeld aan Claude, eerste pull request.",
+    prompt: `Ik heb een GitHub-repository [naam]. Pak issue #[nummer] op:
 lees het issue, maak een aparte branch, bouw de wijziging
 en open een pull request met "Closes #[nummer]".
-Leg in de pull request in gewone taal uit wat er verandert.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap bezig">
-      <div class="kaart">
-        <div class="kop"><h2>Thuis automatiseren met Home Assistant</h2><span class="datum">nov 2026</span></div>
-        <p>Een oude tablet als keukendashboard: muziek, weer, nieuws, to-do- en boodschappenlijst. AI helpt met de configuratie.</p>
-        <span class="label">Bezig</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Ik gebruik Home Assistant op een oude laptop.
+Leg in de pull request in gewone taal uit wat er verandert.`
+  },
+  {
+    status: "bezig",
+    titel:  "Thuis automatiseren met Home Assistant",
+    datum:  "nov 2026",
+    tekst:  "Een oude tablet als keukendashboard: muziek, weer, nieuws, to-do- en boodschappenlijst. AI helpt met de configuratie.",
+    prompt: `Ik gebruik Home Assistant op een oude laptop.
 Maak een dashboard voor een tablet in de keuken met:
 - [weer, agenda, boodschappenlijst, Spotify-bediening]
 Geef de YAML-code en leg per stap uit waar ik die in Home Assistant plak.
-Houd het overzichtelijk en goed leesbaar van een afstand.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gepland">
-      <div class="kaart">
-        <div class="kop"><h2>Dashboards bouwen</h2><span class="datum">later</span></div>
-        <p>Data uit een export omzetten in een overzichtelijk dashboard.</p>
-        <span class="label">Gepland</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Hier is een export uit [systeem] als Excel/CSV.
+Houd het overzichtelijk en goed leesbaar van een afstand.`
+  },
+  {
+    status: "gepland",
+    titel:  "Dashboards bouwen",
+    datum:  "",
+    tekst:  "Data uit een export omzetten in een overzichtelijk dashboard.",
+    prompt: `Hier is een export uit [systeem] als Excel/CSV.
 Bouw een dashboard dat laat zien:
 - aantallen per [categorie] per maand
 - de top 5 [afwijkingen / regio's / ...]
 - een trendlijn over het afgelopen jaar
 Gebruik alleen de data uit het bestand en noem welke kolommen je gebruikt.
 
-[voeg het bestand toe]</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gepland">
-      <div class="kaart">
-        <div class="kop"><h2>HTML-pagina's maken</h2><span class="datum">later</span></div>
-        <p>Zelf een webpagina laten bouwen en online zetten.</p>
-        <span class="label">Gepland</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Bouw één HTML-pagina (alles in één bestand) voor [doel].
+[voeg het bestand toe]`
+  },
+  {
+    status: "gepland",
+    titel:  "HTML-pagina's maken",
+    datum:  "",
+    tekst:  "Zelf een webpagina laten bouwen en online zetten.",
+    prompt: `Bouw één HTML-pagina (alles in één bestand) voor [doel].
 Inhoud: [wat moet erop]
 Uitstraling: rustig en zakelijk, goed leesbaar op telefoon.
 Houd het simpel genoeg dat ik later zelf tekst kan aanpassen,
-en zet bovenin het bestand een korte uitleg hoe dat werkt.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gepland">
-      <div class="kaart">
-        <div class="kop"><h2>Gedeelde app met login bouwen</h2><span class="datum">later</span></div>
-        <p>Een to-do-lijst voor ons gezin, op telefoon en laptop. Met een database (Supabase) voor gedeelde opslag en een echte login, zodat alleen wij erbij kunnen.</p>
-        <span class="label">Gepland</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Bouw een simpele gedeelde to-do-lijst voor twee personen.
+en zet bovenin het bestand een korte uitleg hoe dat werkt.`
+  },
+  {
+    status: "gepland",
+    titel:  "Gedeelde app met login bouwen",
+    datum:  "",
+    tekst:  "Een to-do-lijst voor ons gezin, op telefoon en laptop. Met een database (Supabase) voor gedeelde opslag en een echte login, zodat alleen wij erbij kunnen.",
+    prompt: `Bouw een simpele gedeelde to-do-lijst voor twee personen.
 - Code in mijn GitHub-repository [naam], online via GitHub Pages
 - Opslag en login via Supabase (inloggen met e-mail)
 - Alleen [e-mailadres 1] en [e-mailadres 2] mogen erbij
 - Werkt goed op telefoon en laptop
 Zet geen geheime sleutels in de openbare code, en leg per stap uit
-wat ik zelf in Supabase moet instellen.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gepland">
-      <div class="kaart">
-        <div class="kop"><h2>Eigen werkwijze vastleggen als skill</h2><span class="datum">later</span></div>
-        <p>Een vaste werkwijze, zoals een toetskader of een rapportformat, één keer vastleggen zodat AI hem elke keer hetzelfde toepast.</p>
-        <span class="label">Gepland</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Ik doe dit werk regelmatig: [beschrijf de taak].
+wat ik zelf in Supabase moet instellen.`
+  },
+  {
+    status: "gepland",
+    titel:  "Eigen werkwijze vastleggen als skill",
+    datum:  "",
+    tekst:  "Een vaste werkwijze, zoals een toetskader of een rapportformat, één keer vastleggen zodat AI hem elke keer hetzelfde toepast.",
+    prompt: `Ik doe dit werk regelmatig: [beschrijf de taak].
 Mijn vaste werkwijze is: [stappen of toetspunten].
 Zet dit om in een herbruikbare skill (of Project-instructie),
 zodat ik voortaan alleen het bestand hoef te geven.
-Stel me eerst vragen over uitzonderingen en randgevallen.</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gepland">
-      <div class="kaart">
-        <div class="kop"><h2>AI als tegenspreker en oefenpartner</h2><span class="datum">later</span></div>
-        <p>AI een rol laten spelen om me scherper te maken: het sterkste tegenargument, een kritische beoordelaar of een lastige gesprekspartner.</p>
-        <span class="label">Gepland</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Speel de rol van [kritische beoordelaar / wederpartij / gesprekspartner].
+Stel me eerst vragen over uitzonderingen en randgevallen.`
+  },
+  {
+    status: "gepland",
+    titel:  "AI als tegenspreker en oefenpartner",
+    datum:  "",
+    tekst:  "AI een rol laten spelen om me scherper te maken: het sterkste tegenargument, een kritische beoordelaar of een lastige gesprekspartner.",
+    prompt: `Speel de rol van [kritische beoordelaar / wederpartij / gesprekspartner].
 Context: [plan, standpunt of gesprek dat ik voorbereid].
 - Stel me telkens één lastige vraag en wacht op mijn antwoord
 - Wees streng maar eerlijk, geen complimenten
-- Geef na 5 vragen feedback: waar was ik sterk, waar zwak?</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gepland">
-      <div class="kaart">
-        <div class="kop"><h2>Rekenen met code in plaats van schatten</h2><span class="datum">later</span></div>
-        <p>AI echte berekeningen laten maken met code, in plaats van een schatting in tekst. Bijvoorbeeld keuzes doorrekenen met mijn eigen cijfers.</p>
-        <span class="label">Gepland</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Reken dit door met code, niet met een schatting in tekst:
+- Geef na 5 vragen feedback: waar was ik sterk, waar zwak?`
+  },
+  {
+    status: "gepland",
+    titel:  "Rekenen met code in plaats van schatten",
+    datum:  "",
+    tekst:  "AI echte berekeningen laten maken met code, in plaats van een schatting in tekst. Bijvoorbeeld keuzes doorrekenen met mijn eigen cijfers.",
+    prompt: `Reken dit door met code, niet met een schatting in tekst:
 [vraag, bijv. wat levert keuze A op tegenover keuze B over 5 jaar?]
 Mijn cijfers: [bedragen, aannames]
 - Laat de aannames apart zien zodat ik ze kan aanpassen
 - Geef een tabel per jaar en een grafiek
-- Zeg erbij hoe gevoelig de uitkomst is voor de belangrijkste aanname</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gepland">
-      <div class="kaart">
-        <div class="kop"><h2>Onderzoek met bronvermelding</h2><span class="datum">later</span></div>
-        <p>Een vraag grondig laten uitzoeken in meerdere bronnen, met een rapport waarin elke bewering te controleren is.</p>
-        <span class="label">Gepland</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Zoek grondig uit: [onderzoeksvraag].
+- Zeg erbij hoe gevoelig de uitkomst is voor de belangrijkste aanname`
+  },
+  {
+    status: "gepland",
+    titel:  "Onderzoek met bronvermelding",
+    datum:  "",
+    tekst:  "Een vraag grondig laten uitzoeken in meerdere bronnen, met een rapport waarin elke bewering te controleren is.",
+    prompt: `Zoek grondig uit: [onderzoeksvraag].
 - Gebruik primaire bronnen (wetteksten, officiële documenten, rechtspraak) waar mogelijk
 - Geef bij elke bewering de bron
 - Maak onderscheid tussen vaststaand, omstreden en onbekend
-- Sluit af met wat dit concreet betekent voor [mijn situatie]</pre>
-        </details>
-      </div>
-    </div>
-
-    <div class="stap gepland">
-      <div class="kaart">
-        <div class="kop"><h2>Veilig en privacybewust werken met AI</h2><span class="datum">later</span></div>
-        <p>Weten welke gegevens wel en niet in AI horen, en documenten anonimiseren voordat ik ze gebruik.</p>
-        <span class="label">Gepland</span>
-        <details class="prompt">
-          <summary>Voorbeeldprompt</summary>
-<pre>Help me dit document te anonimiseren voordat ik het met AI bewerk.
+- Sluit af met wat dit concreet betekent voor [mijn situatie]`
+  },
+  {
+    status: "gepland",
+    titel:  "Veilig en privacybewust werken met AI",
+    datum:  "",
+    tekst:  "Weten welke gegevens wel en niet in AI horen, en documenten anonimiseren voordat ik ze gebruik.",
+    prompt: `Help me dit document te anonimiseren voordat ik het met AI bewerk.
 - Vervang namen, adressen, KvK- en BSN-nummers en andere herleidbare gegevens door [PERSOON 1], [BEDRIJF 1] enz.
 - Geef een aparte sleutellijst zodat ik het later kan terugzetten
-- Noem wat je twijfelachtig vindt in plaats van het zelf te beslissen</pre>
-        </details>
+- Noem wat je twijfelachtig vindt in plaats van het zelf te beslissen`
+  },
+];
+</script>
+
+<header class="balk">
+  <div class="balk-binnen">
+    <span class="balk-titel">AI-skills</span>
+    <button class="thema-knop" id="thema-knop" type="button">Donker</button>
+  </div>
+</header>
+
+<main>
+  <section class="opening">
+    <h1>Mijn AI-skills.</h1>
+    <p>Wat ik met AI kan, waar ik nu mee bezig ben en wat ik nog wil leren.</p>
+  </section>
+
+  <section class="stand" aria-label="Voortgang">
+    <div class="ring">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <circle class="leeg" cx="110" cy="110" r="96"/>
+        <circle class="bezig" id="ring-bezig" cx="110" cy="110" r="96" stroke-dasharray="0 999"/>
+        <circle class="gedaan" id="ring-gedaan" cx="110" cy="110" r="96" stroke-dasharray="0 999"/>
+      </svg>
+      <div class="ring-midden">
+        <div class="ring-getal" id="ring-getal">0</div>
+        <div class="ring-onder" id="ring-onder">van 0 skills</div>
       </div>
     </div>
+    <ul class="legenda">
+      <li><i style="background:var(--groen)"></i>Kan ik al</li>
+      <li><i style="background:var(--oranje)"></i>Bezig</li>
+      <li><i style="background:var(--ring-leeg)"></i>Wil ik leren</li>
+    </ul>
+  </section>
 
-  </div>
+  <div id="groepen"></div>
 
   <!--
     VERSIENUMMER BIJWERKEN?
-    Bij een nieuwe functie: verhoog het getal na de punt (1.4 wordt 1.5).
-    Bij een grote ombouw van de pagina: verhoog het eerste getal (1.5 wordt 2.0).
+    Bij een nieuwe functie: verhoog het getal na de punt (2.0 wordt 2.1).
+    Bij een grote ombouw van de pagina: verhoog het eerste getal (2.1 wordt 3.0).
     Pas dan ook de datum aan en zet bovenaan de lijst een regel met wat er nieuw is.
   -->
   <footer>
-    <span class="versie">Versie 1.6</span> · 1 december 2026 · bijgehouden in GitHub
+    <div>Versie 2.0, 1 december 2026. Bijgehouden in GitHub.</div>
     <details>
       <summary>Versiegeschiedenis</summary>
       <ul>
-        <li><b>1.6</b> — Negen nieuwe skills toegevoegd</li>
-        <li><b>1.5</b> — Geplande skill: gedeelde app met login</li>
-        <li><b>1.4</b> — Donkere modus en versienummer</li>
-        <li><b>1.3</b> — Voorbeeldprompts bij elke skill</li>
-        <li><b>1.2</b> — Voortgangsbalk bovenaan</li>
-        <li><b>1.1</b> — Tijdlijn gerepareerd, eigen skills toegevoegd</li>
-        <li><b>1.0</b> — Eerste versie van de tijdlijn</li>
+        <li><b>2.0</b>Nieuw ontwerp, skills gegroepeerd, prompts kopiëren</li>
+        <li><b>1.6</b>Negen nieuwe skills toegevoegd</li>
+        <li><b>1.5</b>Geplande skill: gedeelde app met login</li>
+        <li><b>1.4</b>Donkere modus en versienummer</li>
+        <li><b>1.3</b>Voorbeeldprompts bij elke skill</li>
+        <li><b>1.2</b>Voortgangsbalk bovenaan</li>
+        <li><b>1.1</b>Tijdlijn gerepareerd, eigen skills toegevoegd</li>
+        <li><b>1.0</b>Eerste versie van de tijdlijn</li>
       </ul>
     </details>
   </footer>
-
 </main>
 
 <script>
-  // Telt de kaarten op de tijdlijn en vult de voortgangsbalk.
-  const totaal = document.querySelectorAll('.stap').length;
-  const gedaan = document.querySelectorAll('.stap.gedaan').length;
-  const bezig  = document.querySelectorAll('.stap.bezig').length;
-  document.getElementById('aantal-gedaan').textContent = gedaan;
-  document.getElementById('aantal-totaal').textContent = totaal;
-  document.getElementById('aantal-bezig').textContent = bezig ? bezig + ' bezig' : '';
-  requestAnimationFrame(() => {
-    document.getElementById('balk-gedaan').style.width = (gedaan / totaal * 100) + '%';
-    document.getElementById('balk-bezig').style.width  = (bezig  / totaal * 100) + '%';
+  // Vanaf hier hoef je niets aan te passen.
+  const GROEPEN = [
+    { status: 'gedaan',  titel: 'Kan ik al',     kleur: 'var(--groen)' },
+    { status: 'bezig',   titel: 'Nu mee bezig',  kleur: 'var(--oranje)' },
+    { status: 'gepland', titel: 'Wil ik leren',  kleur: 'var(--grijs)' },
+  ];
+  const ICOON = {
+    gedaan:  '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bezig:   '<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3" fill="#fff"/></svg>',
+    gepland: '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2.5v9M2.5 7h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  };
+  const PIJL = '<svg class="pijl" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5L9.5 7 5 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const tekst = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const groepenEl = document.getElementById('groepen');
+  GROEPEN.forEach(g => {
+    const lijst = SKILLS.filter(s => s.status === g.status);
+    if (!lijst.length) return;
+    const sectie = document.createElement('section');
+    sectie.className = 'groep';
+    sectie.innerHTML = `
+      <div class="groep-kop"><h2>${g.titel}</h2><span class="groep-aantal">${lijst.length}</span></div>
+      <ul class="lijst">${lijst.map((s, i) => `
+        <li class="skill">
+          <div class="rij">
+            <button class="rij-knop" type="button" aria-expanded="false" aria-controls="p-${g.status}-${i}">
+              <span class="status" style="background:${g.kleur}">${ICOON[g.status]}</span>
+              <span><div class="rij-titel">${tekst(s.titel)}</div><div class="rij-tekst">${tekst(s.tekst)}</div></span>
+              <span class="rij-datum">${tekst(s.datum || '')}</span>
+              ${PIJL}
+            </button>
+          </div>
+          <div class="uitklap" id="p-${g.status}-${i}"><div>
+            ${s.prompt ? `<div class="prompt">
+              <div class="prompt-kop"><span>Voorbeeldprompt</span><button class="kopieer" type="button">Kopieer</button></div>
+              <pre>${tekst(s.prompt)}</pre>
+            </div>` : ''}
+          </div></div>
+        </li>`).join('')}
+      </ul>`;
+    groepenEl.appendChild(sectie);
+  });
+
+  // Openklappen en kopiëren
+  groepenEl.addEventListener('click', e => {
+    const knop = e.target.closest('.rij-knop');
+    if (knop) {
+      const skill = knop.closest('.skill');
+      const open = skill.classList.toggle('open');
+      knop.setAttribute('aria-expanded', open);
+      return;
+    }
+    const kopieer = e.target.closest('.kopieer');
+    if (kopieer) {
+      const prompt = kopieer.closest('.prompt').querySelector('pre').textContent;
+      navigator.clipboard.writeText(prompt).then(() => {
+        kopieer.textContent = 'Gekopieerd';
+        setTimeout(() => kopieer.textContent = 'Kopieer', 1600);
+      });
+    }
+  });
+
+  // Ring
+  const totaal = SKILLS.length;
+  const gedaan = SKILLS.filter(s => s.status === 'gedaan').length;
+  const bezig  = SKILLS.filter(s => s.status === 'bezig').length;
+  const omtrek = 2 * Math.PI * 96;
+  document.getElementById('ring-getal').textContent = gedaan;
+  document.getElementById('ring-onder').textContent = `van ${totaal} skills`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const lg = omtrek * gedaan / totaal, lb = omtrek * bezig / totaal;
+    document.getElementById('ring-gedaan').setAttribute('stroke-dasharray', `${lg} ${omtrek}`);
+    const rb = document.getElementById('ring-bezig');
+    rb.setAttribute('stroke-dasharray', `${lb} ${omtrek}`);
+    rb.setAttribute('stroke-dashoffset', -lg);
+  }));
+
+  // Donkere modus
+  const themaKnop = document.getElementById('thema-knop');
+  const isDonker = () => document.documentElement.dataset.thema
+    ? document.documentElement.dataset.thema === 'donker'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  const zetKnop = () => themaKnop.textContent = isDonker() ? 'Licht' : 'Donker';
+  zetKnop();
+  themaKnop.addEventListener('click', () => {
+    const nieuw = isDonker() ? 'licht' : 'donker';
+    document.documentElement.dataset.thema = nieuw;
+    try { localStorage.setItem('thema', nieuw); } catch (e) {}
+    zetKnop();
   });
 </script>
 </body>
